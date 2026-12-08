@@ -11,6 +11,11 @@ describe('production configuration', () => {
     expect(config.functions['api/**/*.ts'].maxDuration).toBeGreaterThan(0);
   });
 
+  it('accepts the Node 26 runtime selected by the dedicated Vercel project', () => {
+    const packageJson = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8'));
+    expect(packageJson.engines.node).toBe('>=22 <27');
+  });
+
   it('ships no SQLite implementation, database credentials, or fake audio corpus', () => {
     const packageJson = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8'));
     const migrations = readFileSync(resolve(root, 'db/migrations/001_initial.sql'), 'utf8');
